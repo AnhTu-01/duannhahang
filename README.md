@@ -58,4 +58,4 @@ npm run dev
 - **Backend:** Java Spring Boot, JPA, Security, JWT
 - **Frontend:** React, Redux, Vite
 - **Database:** SQLite
-- **CI/CD:** Jenkins, GitHub Webhooks 
+- **CI/CD:** Jenkins, GitHub Webhooks # nhahangan
