@@ -1,11 +1,20 @@
 global:
-  scrape_interval: 15s
+  scrape_interval: 15s  # thu thập dữ liệu mỗi 15 giây
 
 scrape_configs:
+  # Giám sát chính Prometheus
   - job_name: 'prometheus'
     static_configs:
       - targets: ['localhost:9090']
 
+  # Giám sát node-exporter (giám sát hệ thống: CPU, RAM, Disk,...)
   - job_name: 'node-exporter'
     static_configs:
-      - targets: ['node-exporter:9100']
+      - targets: ['node-exporter:9100']  # nếu node-exporter chạy bằng Docker
+
+  # Giám sát ứng dụng Node.js
+  - job_name: 'node_app'
+    static_configs:
+      - targets: ['host.docker.internal:3000']  # nếu Prometheus chạy trong Docker, Node.js chạy ngoài
+      # Nếu cả Prometheus và Node.js đều chạy ngoài Docker:
+      # - targets: ['localhost:3000']
